@@ -10,6 +10,13 @@ UNIAPI is great when you need a quick and simple backend, since it's already set
 ## UNIAPI?? Sounds more like UNISQL!
 Yes, UNIAPI is currently just a database, but this is V1.0.0 there is much more to come, eventually it will be an entire backend and OS-like service with many different capabilities, so you can focus on the frontend.
 
+## Install
+First, pull this repo
+- Then create a new virtual environment
+- Then run `pip install requirements.txt`
+- Then run `fastapi dev main.py`
+- Done!
+
 ## Actual documentation
 Okay, so currently UNIAPI has 7 API calls. They are as follows:
 
