@@ -98,3 +98,20 @@ def remove_table(table_name: str):
         cursor.close()
         connection.close()
         raise HTTPException(status_code=404, detail=f"Could not delete {table_name}")
+
+@app.get("/get/all/tables")
+def get_all_table():
+    connection = sqlite3.connect("database.db")
+    cursor = connection.cursor()
+    try:
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
+        all_tables = [row[0] for row in cursor.fetchall()]
+        cursor.close()
+        connection.close()
+        return{
+            f"{all_tables}"
+        }
+    except sqlite3.OperationalError:
+        cursor.close()
+        connection.close()
+        raise HTTPException(status_code = 404, detail="Could not read tables")
