@@ -10,7 +10,7 @@ app = FastAPI()
 def read_root():
     return {"Server": "Online"}
 
-
+# new item
 @app.get("/new/item/{table}/{item_id}/{item}")
 def new_item(table: str, item_id: int, item: str):
     connection = sqlite3.connect("database.db")
@@ -33,7 +33,7 @@ def new_item(table: str, item_id: int, item: str):
         connection.close()
         raise HTTPException(status_code=404, detail=f"Table '{table}' not found")
 
-
+# new table
 @app.get("/new/table/{table_name}")
 def new_table(table_name: str):
     connection = sqlite3.connect("database.db")
@@ -64,6 +64,43 @@ def get_table(table_name: str):
         cursor.close()
         connection.close()
         raise HTTPException(status_code=404, detail=f"Table '{table_name}' not found")
+
+@app.get("/get/all/tables")
+def get_all_table():
+    connection = sqlite3.connect("database.db")
+    cursor = connection.cursor()
+    try:
+        cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
+        all_tables = [row[0] for row in cursor.fetchall()]
+        cursor.close()
+        connection.close()
+        return{
+            f"{all_tables}"
+        }
+    except sqlite3.OperationalError:
+        cursor.close()
+        connection.close()
+        raise HTTPException(status_code = 404, detail="Could not read tables")
+
+@app.get("/get/item/{table_name}/{item_id}")
+def get_item(table_name: str, item_id: int):
+    connection = sqlite3.connect("database.db")
+    cursor = connection.cursor()
+    try:
+        cursor.execute(f"SELECT * FROM {table_name} WHERE id LIKE {item_id}")
+        data=cursor.fetchall()
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return {
+            "table_exists": "true",
+            "item_exists": "true",
+            "table_data": f"{data}"
+        }
+    except sqlite3.OperationalError:
+        cursor.close()
+        connection.close()
+        raise HTTPException(status_code=404, detail=f"Table {table_name} not found or item {item_id} not found")
 
 @app.get("/remove/item/{table_name}/{item_id}")
 def remove_item(table_name: str, item_id: int):
@@ -98,20 +135,3 @@ def remove_table(table_name: str):
         cursor.close()
         connection.close()
         raise HTTPException(status_code=404, detail=f"Could not delete {table_name}")
-
-@app.get("/get/all/tables")
-def get_all_table():
-    connection = sqlite3.connect("database.db")
-    cursor = connection.cursor()
-    try:
-        cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
-        all_tables = [row[0] for row in cursor.fetchall()]
-        cursor.close()
-        connection.close()
-        return{
-            f"{all_tables}"
-        }
-    except sqlite3.OperationalError:
-        cursor.close()
-        connection.close()
-        raise HTTPException(status_code = 404, detail="Could not read tables")
