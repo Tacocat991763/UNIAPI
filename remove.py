@@ -32,3 +32,21 @@ def remove_table(table_name: str):
         cursor.close()
         connection.close()
         raise HTTPException(status_code=404, detail=f"Could not delete {table_name}")
+
+def remove_column(table_name: str, column_name: str):
+    if column_name == "id":
+        raise HTTPException(status_code=400, detail=f"Cannot delete id column")
+    connection = sqlite3.connect("database.db")
+    cursor = connection.cursor()
+    try:
+        cursor.execute(f"ALTER TABLE {table_name} DROP COLUMN {column_name}")
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return{
+            f"Succesfully deleted {column_name} from {table_name}"
+        }
+    except sqlite3.OperationalError:
+        cursor.close()
+        connection.close()
+        raise HTTPException(status_code=404, detail=f"Could not find table or column")

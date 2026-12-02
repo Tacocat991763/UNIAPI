@@ -1,8 +1,6 @@
 #####################
 # To Do:            #
-# Add get column    #
 # Add remove column #
-# Add new column    #
 #####################
 
 from genericpath import exists
@@ -10,7 +8,7 @@ from genericpath import exists
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import sqlite3
-from remove import remove_item, remove_table
+from remove import remove_item, remove_table, remove_column
 from get import get_all_table, get_item, get_table, get_column
 from new import new_item, new_table, new_column
 
@@ -58,6 +56,10 @@ def delete_item(table_name=str, item_id=int):
 @app.get("/remove/table/{table_name}")
 def delete_table(table_name: str):
     remove_table(table_name)
+
+@app.get("/remove/column/{table_name}/{column_name}")
+def delete_column(table_name: str, column_name: str):
+    remove_column(table_name, column_name)
 
 
 

@@ -1,4 +1,7 @@
 # UNIAPI
+
+V1.0.1
+
 A quick and simple solution to your database needs
 
 ## What's UNIAPI?
@@ -30,9 +33,9 @@ This will create a new item or table, to create a new table, call:
 
 to create a new item call:
 
-`/new/item/{table}/{item_id}/{item}`
+`/new/item/{table}/{item_id}/{item}` //FIX THIS <-- no column content support
 
-Notice the item ID, this must be a unique intiger. The item itself is a string. Support for multiple columns will come it V1.0.1 which I will ship this week
+Notice the item ID, this must be a unique intiger. The item itself is a string.
 
 ### /get/
 This is how you can read an item, table, or table's contents
@@ -44,6 +47,10 @@ To read all tables, call:
 To read all of one table, call:
 
 `/get/table/{table_name}`
+
+To read a column, call:
+
+`/get/column/{table_name}/{column_name}`
 
 To read a specific item, call:
 
@@ -59,6 +66,10 @@ To remove an item, call:
 To remove a table, call:
 
 `/remove/table/{table_name}`
+
+To remove a column, call:
+
+`/remove/column/{table_name}/{column_name}`
 
 ## Thank you for using UNIAPI!
 If you notice any errors or problems, please submit and issue, or a pr if you fixed it.
