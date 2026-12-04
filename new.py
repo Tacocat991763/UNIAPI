@@ -1,7 +1,7 @@
 import sqlite3
 from fastapi import FastAPI, HTTPException
 
-def new_item(table: str, item_id: int, item: str, column_content: str, column_number: int=None):
+def new_item(table: str, item_id: int, item: str, column_content: str=None, column_number: int=None):
     connection = sqlite3.connect("database.db")
     cursor = connection.cursor()
 

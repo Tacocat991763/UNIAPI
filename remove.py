@@ -1,5 +1,5 @@
 import sqlite3
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Path
 
 def remove_item(table_name: str, item_id: int):
     connection = sqlite3.connect("database.db")
@@ -50,3 +50,11 @@ def remove_column(table_name: str, column_name: str):
         cursor.close()
         connection.close()
         raise HTTPException(status_code=404, detail=f"Could not find table or column")
+
+def remove_all():
+    from pathlib import Path
+    file_path = Path("database.db")
+    file_path.unlink(missing_ok=True)
+    return{
+        "Deleted database.db"
+    }
